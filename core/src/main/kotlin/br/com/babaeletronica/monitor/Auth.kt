@@ -6,7 +6,7 @@ import kotlin.math.ceil
 
 class AuthManager(
   private val pinProvider: () -> String?,
-  private val sessionTtlMs: Long = DEFAULT_TTL_MS,
+  val sessionTtlMs: Long = DEFAULT_TTL_MS,
   private val clock: () -> Long = { System.currentTimeMillis() },
   private val random: SecureRandom = SecureRandom(),
 ) {
