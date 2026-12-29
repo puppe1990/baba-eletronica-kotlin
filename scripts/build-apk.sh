@@ -18,7 +18,7 @@ kotlinc core/src/main/kotlin app/src/main/kotlin -classpath "$ANDROID_JAR:$JSON_
 echo "== recursos e assets (aapt2) =="
 aapt2 compile --dir app/src/main/res -o build/res.zip
 aapt2 link --manifest app/src/main/AndroidManifest.xml -I "$ANDROID_JAR" \
-  -A app/src/main/assets --java build/gen -o build/out/base.apk build/res.zip
+  -A app/src/main/assets -o build/out/base.apk build/res.zip
 
 echo "== dex (d8) =="
 jar --create --file build/app.jar -C build/app-classes .
@@ -27,12 +27,16 @@ d8 --lib "$ANDROID_JAR" --min-api 26 --output build/dex build/app.jar "$KSTD" >b
 echo "== empacotando e assinando =="
 cp build/out/base.apk build/out/unsigned.apk
 (cd build/dex && zip -q ../out/unsigned.apk classes*.dex)
-if [ ! -f build/debug.keystore ]; then
-  keytool -genkeypair -keystore build/debug.keystore -storepass android -keypass android \
-    -alias debug -keyalg RSA -keysize 2048 -validity 10000 -storetype PKCS12 \
-    -dname "CN=Baba Eletronica" >/dev/null 2>&1
+KEYSTORE="$ROOT/keystore/baba-debug.jks"
+if [ ! -f "$KEYSTORE" ]; then
+  KEYSTORE="$ROOT/build/debug.keystore"
+  if [ ! -f "$KEYSTORE" ]; then
+    keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
+      -alias debug -keyalg RSA -keysize 2048 -validity 10000 -storetype PKCS12 \
+      -dname "CN=Baba Eletronica" >/dev/null 2>&1
+  fi
 fi
-apksigner sign --ks build/debug.keystore --ks-pass pass:android --key-pass pass:android \
+apksigner sign --ks "$KEYSTORE" --ks-key-alias debug --ks-pass pass:android --key-pass pass:android \
   --out build/baba-eletronica.apk build/out/unsigned.apk
 apksigner verify build/baba-eletronica.apk
 echo "APK: build/baba-eletronica.apk ($(stat -c%s build/baba-eletronica.apk) bytes)"

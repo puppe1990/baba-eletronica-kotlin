@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Babá Eletrônica: o Galaxy S9 filma o quarto e você acompanha pelo iPhone, na sua rede.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Babá">
+  <title>Babá Eletrônica</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3l4.5 3.5v-12L7 9.5H4Z"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/><path d="M17.8 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><path d="M2.8 12s3.4-6 9.2-6 9.2 6 9.2 6-3.4 6-9.2 6-9.2-6-9.2-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="13.5" width="4.5" height="6.5" rx="2"/></symbol>
+    <symbol id="i-flashlight" viewBox="0 0 24 24"><path d="M8.5 3h7v3.6l-2 3V21h-3V9.6l-2-3V3Z"/><path d="M10.5 13h3"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><path d="M4.5 8.5A8 8 0 0 1 18 5.2l2 2"/><path d="M20 3.5v3.7h-3.7"/><path d="M19.5 15.5A8 8 0 0 1 6 18.8l-2-2"/><path d="M4 20.5v-3.7h3.7"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 3.5h-5v5"/><path d="M15.5 3.5h5v5"/><path d="M8.5 20.5h-5v-5"/><path d="M15.5 20.5h5v-5"/></symbol>
+    <symbol id="i-compress" viewBox="0 0 24 24"><path d="M3.5 8.5h5v-5"/><path d="M20.5 8.5h-5v-5"/><path d="M3.5 15.5h5v5"/><path d="M20.5 15.5h-5v5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8"/><path d="M16.5 7H20"/><circle cx="14.2" cy="7" r="2.2"/><path d="M4 12h2.5"/><path d="M11 12h9"/><circle cx="8.7" cy="12" r="2.2"/><path d="M4 17h10"/><path d="M18.5 17H20"/><circle cx="16.2" cy="17" r="2.2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 12.5h9L17.5 7"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+  </svg>
+
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- Login -->
+  <section id="login-view" class="login-view" hidden>
+    <div class="login-card">
+      <img class="login-icon" src="/icons/apple-touch-icon.png" alt="" width="88" height="88">
+      <p class="eyebrow eyebrow--amber">Babá Eletrônica</p>
+      <h1 class="login-title">O olhar da sua casa, no seu bolso.</h1>
+      <p class="login-subtitle">O Galaxy S9 fica no quarto. Este iPhone é a sua janela.</p>
+      <form id="login-form" class="login-form" autocomplete="off" novalidate>
+        <label class="field-label" for="pin-input">PIN de acesso</label>
+        <input id="pin-input" class="pin-input" name="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="login-error login-hint">
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button id="login-button" class="primary-button" type="submit">Entrar</button>
+      </form>
+      <p id="login-hint" class="login-hint">Digite o PIN de 4 a 6 dígitos que aparece na tela do S9.</p>
+      <p class="login-foot">Câmera e histórico ficam guardados no aparelho.</p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app-view" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="/icons/icon-192.png" alt="" width="40" height="40">
+        <div class="brand-text">
+          <p class="brand-name">Babá Eletrônica</p>
+          <p id="clock" class="brand-clock">—</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="status-pill" class="status-pill" role="status"><span class="status-dot" aria-hidden="true"></span><span id="status-label">Ao vivo</span></span>
+        <button id="settings-button" class="icon-button" type="button" aria-label="Abrir ajustes">
+          <svg class="icon"><use href="#i-settings"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="stage-card" class="stage-card" aria-label="Vídeo ao vivo do quarto">
+        <div id="stage" class="stage">
+          <img id="stream" class="stream" alt="Vídeo ao vivo do quarto" decoding="async">
+          <div id="stage-placeholder" class="stage-placeholder">
+            <span class="spinner" aria-hidden="true"></span>
+            <p id="placeholder-text">Abrindo a câmera…</p>
+          </div>
+          <div class="stage-top">
+            <span id="live-badge" class="live-badge"><span class="live-dot" aria-hidden="true"></span>AO VIVO</span>
+            <button id="fullscreen-button" class="glass-button" type="button" aria-label="Tela cheia" aria-pressed="false">
+              <svg class="icon"><use id="fullscreen-icon" href="#i-expand"></use></svg>
+            </button>
+          </div>
+          <div class="stage-bottom">
+            <div class="stage-controls" role="group" aria-label="Controles da câmera">
+              <button id="listen-button" class="control-chip" type="button" aria-pressed="false">
+                <svg class="icon"><use href="#i-headphones"></use></svg>
+                <span id="listen-label">Ouvir</span>
+                <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
+              <button id="torch-button" class="control-chip" type="button" aria-pressed="false">
+                <svg class="icon"><use href="#i-flashlight"></use></svg>
+                <span>Lanterna</span>
+              </button>
+              <button id="camera-button" class="control-chip" type="button">
+                <svg class="icon"><use href="#i-switch"></use></svg>
+                <span>Trocar</span>
+              </button>
+              <button id="photo-button" class="control-chip" type="button">
+                <svg class="icon"><use href="#i-photo"></use></svg>
+                <span>Foto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-meta">
+          <div class="sound-row">
+            <span class="meta-label">Som no quarto</span>
+            <div id="sound-meter" class="meter" role="img" aria-label="Nível de som">
+              <div id="meter-fill" class="meter-fill"></div>
+              <div id="meter-threshold" class="meter-threshold"></div>
+            </div>
+            <span id="sound-value" class="meta-value mono">— dB</span>
+          </div>
+          <p id="alert-line" class="alert-line" hidden><span class="alert-pip" aria-hidden="true"></span><span id="alert-text"></span></p>
+        </div>
+      </section>
+
+      <section class="activity-section" aria-labelledby="activity-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Linha do tempo</p>
+            <h2 id="activity-title">Atividade</h2>
+          </div>
+          <button id="clear-events-button" class="text-button" type="button">Limpar</button>
+        </div>
+        <div id="events-list" class="events-list"></div>
+        <div id="events-empty" class="empty-state" hidden>
+          <svg class="icon empty-icon"><use href="#i-moon"></use></svg>
+          <p class="empty-title">Tudo tranquilo por aqui.</p>
+          <p class="empty-text">Quando houver som ou movimento, os registros aparecem nesta linha do tempo.</p>
+        </div>
+        <button id="load-more" class="load-more" type="button" hidden>Mostrar mais antigos</button>
+      </section>
+
+      <footer class="footnote">
+        <span id="device-label">Os eventos ficam salvos no SQLite do S9.</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Ajustes -->
+  <div id="settings-backdrop" class="dialog-backdrop" hidden></div>
+  <section id="settings-sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <header class="sheet-head">
+      <div>
+        <p class="eyebrow">No S9</p>
+        <h2 id="settings-title">Ajustes</h2>
+      </div>
+      <button id="settings-close" class="icon-button" type="button" aria-label="Fechar ajustes">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <div class="sheet-body">
+      <div class="setting-group">
+        <p class="group-title">Alertas</p>
+        <div class="toggle-row">
+          <div>
+            <p class="setting-title">Detectar som</p>
+            <p class="setting-help">Registra quando o quarto passar do limite.</p>
+          </div>
+          <button id="toggle-sound-detection" class="switch" type="button" role="switch" aria-checked="true" aria-label="Detectar som"></button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="slider-sound">Sensibilidade do som</label><span id="sound-sens-value" class="mono slider-value">35</span></div>
+          <input id="slider-sound" type="range" min="0" max="100" step="1" value="35">
+          <p id="sound-sens-help" class="setting-help">Dispara acima de -24,6 dB.</p>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <p class="setting-title">Detectar movimento</p>
+            <p class="setting-help">Compara os quadros da câmera e guarda uma foto.</p>
+          </div>
+          <button id="toggle-motion-detection" class="switch" type="button" role="switch" aria-checked="true" aria-label="Detectar movimento"></button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><label for="slider-motion">Sensibilidade do movimento</label><span id="motion-sens-value" class="mono slider-value">50</span></div>
+          <input id="slider-motion" type="range" min="0" max="100" step="1" value="50">
+          <p class="setting-help">Mais à direita detecta mudanças menores.</p>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <p class="group-title">Avisos neste iPhone</p>
+        <p class="group-help">O navegador toca um sino curto quando o S9 detecta um evento. O primeiro toque na tela libera o som.</p>
+        <div class="toggle-row">
+          <div>
+            <p class="setting-title">Sino para barulho</p>
+            <p class="setting-help">Toca quando um evento de som começa.</p>
+          </div>
+          <button id="toggle-sound-alert" class="switch" type="button" role="switch" aria-checked="true" aria-label="Sino para barulho"></button>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <p class="setting-title">Sino para movimento</p>
+            <p class="setting-help">Toca quando a câmera percebe movimento.</p>
+          </div>
+          <button id="toggle-motion-alert" class="switch" type="button" role="switch" aria-checked="false" aria-label="Sino para movimento"></button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <p class="group-title">Segurança</p>
+        <form id="pin-form" class="pin-form" autocomplete="off" novalidate>
+          <label class="setting-title" for="new-pin">Trocar PIN</label>
+          <div class="pin-row">
+            <input id="new-pin" class="text-input mono" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="4 a 6 dígitos" autocomplete="new-password">
+            <button id="pin-submit" class="secondary-button" type="submit">Salvar PIN</button>
+          </div>
+          <p id="pin-feedback" class="setting-help" role="status"></p>
+        </form>
+        <button id="logout-button" class="ghost-button ghost-button--danger" type="button">Sair deste aparelho</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Detalhe do evento -->
+  <div id="event-backdrop" class="dialog-backdrop" hidden></div>
+  <section id="event-modal" class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" hidden>
+    <button id="event-close" class="icon-button dialog-close" type="button" aria-label="Fechar evento">
+      <svg class="icon"><use href="#i-close"></use></svg>
+    </button>
+    <div id="event-media" class="event-media" hidden>
+      <img id="event-image" alt="Foto capturada no evento">
+    </div>
+    <div class="dialog-body">
+      <p id="event-eyebrow" class="eyebrow eyebrow--amber">Som</p>
+      <h2 id="event-modal-title" class="dialog-title">Som alto</h2>
+      <dl class="event-facts">
+        <div><dt>Quando</dt><dd id="event-when">—</dd></div>
+        <div><dt>Duração</dt><dd id="event-duration">—</dd></div>
+        <div><dt>Pico</dt><dd id="event-peak">—</dd></div>
+        <div><dt>Status</dt><dd id="event-status">—</dd></div>
+      </dl>
+      <div class="dialog-actions">
+        <button id="event-delete" class="ghost-button ghost-button--danger" type="button">
+          <svg class="icon"><use href="#i-trash"></use></svg>
+          Excluir evento
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmação -->
+  <div id="confirm-backdrop" class="dialog-backdrop" hidden></div>
+  <section id="confirm-modal" class="dialog-card dialog-card--compact" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text" hidden>
+    <div class="dialog-body">
+      <h2 id="confirm-title" class="dialog-title">Limpar histórico?</h2>
+      <p id="confirm-text" class="dialog-text">Isso apaga todos os eventos e fotos salvas no S9. Não tem como desfazer.</p>
+      <div class="dialog-actions dialog-actions--row">
+        <button id="confirm-cancel" class="secondary-button secondary-button--quiet" type="button">Cancelar</button>
+        <button id="confirm-ok" class="danger-button" type="button">Limpar tudo</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
