@@ -1,5 +1,7 @@
 # Babá Eletrônica
 
+[![CI](https://github.com/puppe1990/baba-eletronica-kotlin/actions/workflows/ci.yml/badge.svg)](https://github.com/puppe1990/baba-eletronica-kotlin/actions/workflows/ci.yml)
+
 <img src="docs/icon.png" alt="Ícone da Babá Eletrônica" width="96" align="right" />
 
 Um monitor de bebê caseiro que transforma um **Galaxy S9** parado em câmera, microfone, servidor web e banco SQLite. O **iPhone** abre uma página no Safari, digita o PIN e acompanha o quarto ao vivo — na mesma rede Wi-Fi, sem nuvem e sem conta.
