@@ -113,8 +113,8 @@ class MainActivity : Activity() {
 
     column.addView(buildHeader())
     column.addView(buildHeroCard(), topMargin(dp(16)))
-    column.addView(buildPreviewCard(), topMargin(dp(14)))
-    column.addView(buildPrimaryButton(), topMargin(dp(14)))
+    column.addView(buildPreviewCard(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(214)).apply { topMargin = dp(14) })
+    column.addView(buildPrimaryButton(), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(54)).apply { topMargin = dp(14) })
     column.addView(buildSecondaryRow(), topMargin(dp(10)))
     column.addView(buildTipCard(), topMargin(dp(14)))
     column.addView(TextView(this).apply {
@@ -280,7 +280,7 @@ class MainActivity : Activity() {
       setPadding(dp(28), dp(20), dp(28), dp(20))
     }
     frame.addView(previewPlaceholder, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
-    return frame.also { it.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(214)) }
+    return frame
   }
 
   private fun buildPrimaryButton(): Button {
@@ -297,9 +297,7 @@ class MainActivity : Activity() {
       setPadding(0, 0, 0, 0)
       setOnClickListener { onPrimaryClick() }
     }
-    return primaryButton.also {
-      it.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(54))
-    }
+    return primaryButton
   }
 
   private fun buildSecondaryRow(): View {

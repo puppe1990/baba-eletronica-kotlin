@@ -138,11 +138,11 @@ Todas as respostas levam `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Ref
 bash scripts/test.sh
 ```
 
-O comando baixa JUnit 4, Hamcrest e org.json para `.tools/` e roda **104 testes** em 12 classes:
+O comando baixa JUnit 4, Hamcrest e org.json para `.tools/` e roda **105 testes** em 12 classes:
 
 | Classe | Cobertura |
 | --- | --- |
-| `MonitorStoreTest` | Schema, defaults, validação, PIN, eventos, paginação, poda, limpeza, escape de SQL |
+| `MonitorStoreTest` | Schema, defaults, validação, PIN, eventos, paginação, poda, limpeza, escape de SQL e compatibilidade com o SQLite 3.22 do Android 10 (sem `UPSERT`) |
 | `SoundDetectorTest` | RMS/dBFS, mapeamento de sensibilidade, disparo por tempo, histerese, release, reset, novo limiar |
 | `MotionDetectorTest` | Sensibilidade, confirmação em 2 quadros, histerese de release, reset, grade vazia |
 | `Nv21Test` | Rotação 0/90/180/270°, espelho, pares VU, dimensões, erros, grade de luma |
@@ -187,7 +187,7 @@ Ao abrir pela primeira vez, toque em **Ativar monitoramento** e permita câmera 
 - Sem gravação contínua de vídeo/áudio: só há snapshots JPEG de eventos e histórico em SQLite.
 - O servidor é HTTP na rede local. Para fora de casa, use VPN/túnel conforme acima.
 - O iPhone não envia áudio para o S9 (não há talkback); o áudio é apenas do quarto para o navegador.
-- Feito para o Galaxy S9+ (SM-G9650, Android 10). Outros Androids com API 26+ devem funcionar, mas câmera/rotação podem variar por fabricante.
+- Testado no Galaxy S9+ (SM-G9650, Android 10) em 30/12/2026: instalação, serviço em primeiro plano, câmera traseira/frontal, lanterna, MJPEG, detecção de movimento com snapshot, áudio por WebSocket, controles remotos e reinício automático do serviço. Outros Androids com API 26+ devem funcionar, mas câmera/rotação podem variar por fabricante.
 
 ## Licença
 

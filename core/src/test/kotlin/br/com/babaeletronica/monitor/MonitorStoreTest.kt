@@ -41,6 +41,12 @@ class MonitorStoreTest {
   }
 
   @Test
+  fun `gravacao de ajustes evita upsert ausente no sqlite do android 10`() {
+    assertFalse(MonitorStore.SETTING_WRITE_SQL.contains("ON CONFLICT", ignoreCase = true))
+    assertTrue(MonitorStore.SETTING_WRITE_SQL.contains("INSERT OR REPLACE", ignoreCase = true))
+  }
+
+  @Test
   fun `salva e recarrega configuracoes`() {
     val changed = MonitorSettings(
       soundDetection = false,

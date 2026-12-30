@@ -132,10 +132,9 @@ class MonitorStore(private val db: SqlDatabase) {
   }
 
   private fun putSetting(key: String, value: String) {
-    db.exec(
-      "INSERT INTO settings(key, value) VALUES(?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-      listOf(key, value),
-    )
+    // INSERT OR REPLACE em vez de UPSERT (ON CONFLICT): o Android 10 traz SQLite 3.22,
+    // anterior à sintaxe de UPSERT (3.24).
+    db.exec(SETTING_WRITE_SQL, listOf(key, value))
   }
 
   private fun Map<String, String?>.toEvent(): MonitorEvent? {
@@ -165,6 +164,7 @@ class MonitorStore(private val db: SqlDatabase) {
   companion object {
     const val MAX_EVENTS = 300
     const val MAX_PAGE_SIZE = 200
+    const val SETTING_WRITE_SQL = "INSERT OR REPLACE INTO settings(key, value) VALUES(?, ?)"
     private const val PIN_KEY = "pin"
     private val PIN_REGEX = Regex("^\\d{4,6}$")
   }

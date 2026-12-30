@@ -5,7 +5,7 @@ import br.com.babaeletronica.monitor.MonitorController
 import br.com.babaeletronica.monitor.RuntimeStatus
 
 object AppInfo {
-  const val VERSION = "1.0.0"
+  const val VERSION = "1.0.1"
 }
 
 /** Estado compartilhado entre os fios de captura e o controlador HTTP. */
